@@ -27,6 +27,12 @@ All three released checkpoints are from the **Small-B shared-root configuration*
 
 Checkpoint identities, SHA256 hashes, class ordering, preprocessing, and the exact state mapping are documented in [Model architecture](docs/INSENSE_V3_MODEL_ARCHITECTURE.md). Model files are verified during loading. Actual training histories are provided as [Root training history](training_logs/v3/root.json), [Posture training history](training_logs/v3/posture.json), and [Motion training history](training_logs/v3/motion.json).
 
+## ONNX Models
+
+- [FP32 ONNX models](models/onnx/fp32/) have passed numerical consistency checks between PyTorch and ONNX Runtime.
+- [W16A16 ONNX models](models/onnx/w16a16/) simulate quantization with 16-bit weights and activations, retaining classification accuracy close to FP32 on exploratory, non-independent DEV data. Conv/Gemm currently use FP32 fallback; these results verify quantization fidelity, not native integer execution.
+- W16A16 native integer inference and acceleration on STM32 have **not been verified**.
+
 ## Model performance
 
 | Released model | DEV evaluation unit | Accuracy | Macro-F1 / pose error |
